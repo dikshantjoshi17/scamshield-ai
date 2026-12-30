@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'">
+<title>ScamShield AI • Message checker</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:0 5% 48px;background:#f2f6f5;color:#102e32;font:16px/1.55 system-ui}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #cddbd6;font-size:21px;letter-spacing:-.6px}select{margin-left:auto}
+button,select{cursor:pointer;padding:9px 14px;background:white;color:#125a54;border:1px solid #bfd5cf;border-radius:30px;font:600 14px system-ui}
+button:hover{background:#e1f5ef}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.045em;line-height:1.15;margin:12px 0}
+small{font-weight:700;color:#136c5c;letter-spacing:1.5px}article{margin:5% 0 3%}
+main{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}section,aside{padding:clamp(18px,3vw,30px);border-radius:22px}
+section{background:white;border:1px solid #dce6e1}aside{background:#103b3c;color:#edfffa;overflow-wrap:anywhere}
+aside small{color:#98e3c9}textarea{display:block;resize:vertical;width:100%;min-height:185px;border:1px solid #b7ccc6;border-radius:12px;margin:12px 0;padding:15px;font:inherit;background:#fafcfb}
+#run{background:#106858;color:white;flex:1;padding:14px}#run:disabled{opacity:.55;cursor:default}
+h2{line-height:1.2}li{margin-bottom:10px}ul{padding-left:20px}footer{font-size:14px;margin-top:20px;color:#446360}
+@media(max-width:740px){main{grid-template-columns:1fr}}
+</style>
+<header><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path fill="#106858" d="M17 1L33 7V17Q33 30 17 37Q1 30 1 17V7Z"/><path d="M9 18l6 6 10-12" fill="none" stroke="#afffd9" stroke-width="3"/></svg><b>ScamShield AI</b><select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></header>
+<article><small id="tag"></small><h1 id="heading"></h1><nav><span id="try"></span><button id="job"></button><button id="bank"></button><button id="normal"></button></nav></article>
+<main><section><label for="msg"><b id="label"></b></label><textarea id="msg" maxlength="8000" spellcheck="false" autocomplete="off"></textarea>
+<nav><button id="run"></button><button id="clear"></button></nav></section>
+<aside aria-live="polite"><small id="result"></small><h2 id="status"></h2><ul id="list"></ul><p id="next"></p></aside></main>
+<footer id="foot"></footer>
+<script src="scan.js"></script><script src="ui.js"></script></html>
