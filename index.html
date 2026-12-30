@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net; img-src blob: data:; style-src 'unsafe-inline'; form-action 'none'">
 <title>ScamShield AI • Message checker</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:0 5% 48px;background:#f2f6f5;color:#102e32;font:16px/1.55 system-ui}
@@ -18,7 +18,10 @@ h2{line-height:1.2}li{margin-bottom:10px}ul{padding-left:20px}footer{font-size:1
 <header><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path fill="#106858" d="M17 1L33 7V17Q33 30 17 37Q1 30 1 17V7Z"/><path d="M9 18l6 6 10-12" fill="none" stroke="#afffd9" stroke-width="3"/></svg><b>ScamShield AI</b><select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></header>
 <article><small id="tag"></small><h1 id="heading"></h1><nav><span id="try"></span><button id="job"></button><button id="bank"></button><button id="normal"></button></nav></article>
 <main><section><label for="msg"><b id="label"></b></label><textarea id="msg" maxlength="8000" spellcheck="false" autocomplete="off"></textarea>
+<details style="margin:14px 0"><summary id="pic" style="cursor:pointer"></summary><p id="privacy"></p>
+<input aria-label="Screenshot" type="file" id="file" accept="image/png,image/jpeg,image/webp" style="max-width:100%">
+<p><button id="read"></button></p><div role="status" id="notice"></div></details>
 <nav><button id="run"></button><button id="clear"></button></nav></section>
 <aside aria-live="polite"><small id="result"></small><h2 id="status"></h2><ul id="list"></ul><p id="next"></p></aside></main>
 <footer id="foot"></footer>
-<script src="scan.js"></script><script src="ui.js"></script></html>
+<script src="weights.js"></script><script src="scan.js"></script><script src="ui.js"></script><script src="ocr.js"></script></html>

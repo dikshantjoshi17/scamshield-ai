@@ -1,5 +1,7 @@
 const $=id=>document.getElementById(id);
 const copy={
+ pic:['Read a screenshot','स्क्रीनशॉट पढ़ें'],read:['Extract text','टेक्स्ट निकालें'],
+ privacy:['PNG, JPEG or WebP up to 8 MB. Downloads Tesseract from jsDelivr. Recognition runs locally and replaces the message. Choose the language above first.','8 MB तक PNG, JPEG या WebP। jsDelivr से Tesseract डाउनलोड होगा। टेक्स्ट इसी डिवाइस पर निकलेगा और पुराने संदेश की जगह लेगा। पहले भाषा चुनें।'],
  tag:['PRIVATE • ON DEVICE','निजी • आपके डिवाइस पर'],heading:['Check before you click.','क्लिक करने से पहले जाँचें।'],
  try:['Try an example','उदाहरण'],job:['Job offer','नौकरी'],bank:['Bank alert','बैंक संदेश'],normal:['Meeting','बैठक'],
  label:['Message, email or link','संदेश, ईमेल या लिंक'],run:['Check message →','जाँच करें →'],clear:['Clear','हटाएँ'],result:['REVIEW','परिणाम'],
@@ -17,6 +19,7 @@ const copy={
  host:['Numeric or encoded address. Check the domain carefully.','संख्या या कोड वाला पता है। डोमेन जाँचें।'],
  http:['HTTP link lacks transport encryption.','HTTP लिंक में ट्रांसपोर्ट एन्क्रिप्शन नहीं है।'],
  invalid:['Could not parse a link.','लिंक पढ़ा नहीं जा सका।'],
+ sms:['Word patterns resemble SMS spam. Verify independently.','शब्द स्पैम जैसे हैं। अलग से पुष्टि करें।'],
  model:['Wording resembles synthetic scam examples. This is a weak signal.','शब्द नमूना धोखाधड़ी संदेशों से मिलते हैं। यह कमजोर संकेत है।'],
  domain:['Unverified host · ','अपुष्ट डोमेन · ']
 };
@@ -25,7 +28,7 @@ const t=k=>copy[k][$('lang').selectedIndex];
 let current;
 function render(){
  document.documentElement.lang=$('lang').value;
- for(const k of ['tag','heading','try','job','bank','normal','label','run','clear','result','foot']) $(k).textContent=t(k);
+ for(const k of ['pic','read','privacy','tag','heading','try','job','bank','normal','label','run','clear','result','foot']) $(k).textContent=t(k);
  $('msg').placeholder=t('hint');
  $('run').disabled=!$('msg').value.trim();
  $('status').textContent=t(current?current.level:'empty');

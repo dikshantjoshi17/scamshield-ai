@@ -1,3 +1,8 @@
+const learned=typeof module!=='undefined'?require('./weights'):smsWeights;
+function smsSignal(s){
+  const terms=[...new Set(s.match(/[a-z]+/g))].filter(w=>Object.hasOwn(learned,w));
+  return terms.length>=2 && terms.reduce((a,w)=>a+learned[w],0)>4;
+}
 // Small multinomial naive Bayes baseline. All samples are synthetic.
 const samples = [
  ['team meeting tomorrow please bring notes','your interview is scheduled for monday','never share your otp or password','application received no fees required','your order has shipped','your account statement is available','कल बैठक है','ओटीपी किसी को न बताएं'],
@@ -39,6 +44,7 @@ function scan(input){
       if(u.protocol==='http:') add('http');
     } catch {add('invalid')}
   }
+  if(smsSignal(s)) add('sms');
   if(resemblesSpam(s)) add('model');
   const strong=['fee','secret','remote','mask'].some(k=>flags.has(k));
   return {level:strong?2:flags.size||hosts.size?1:0,flags:[...flags],hosts:[...hosts]};
